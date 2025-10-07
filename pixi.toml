@@ -12,12 +12,10 @@ version = "0.1.0"
 # Instead use a working feature through the [feature.dev] section below:
 [feature.dev.dependencies]
 ### package_a build
-c-compilers = "*"
-cxx-compilers = "*"
-cmake = "*"
-openssl = "*"
 c-compiler = "*"
 cxx-compiler = "*"
+cmake = "*"
+openssl = "*"
 ### package_a host
 python = ">=3.8"
 ### package_a run

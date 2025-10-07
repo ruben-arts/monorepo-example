@@ -12,8 +12,6 @@ compilers = ["c", "cxx"]
 [package.build-dependencies]
 cmake = "*"
 openssl = "*"
-c-compiler = "*"
-cxx-compiler = "*"
 
 [package.host-dependencies]
 python = ">=3.8"
