@@ -1,0 +1,25 @@
+[package]
+name = "package-a"
+version = "0.1.0"
+description = "Example package A for monorepo development"
+
+[package.build.backend]
+name = "pixi-build-cmake"
+
+[package.build.config]
+compilers = ["c", "cxx"]
+
+[package.build-dependencies]
+cmake = "*"
+openssl = "*"
+c-compiler = "*"
+cxx-compiler = "*"
+
+[package.host-dependencies]
+python = ">=3.8"
+
+[package.run-dependencies]
+numpy = "*"
+
+[package.test-dependencies]
+pytest = "*"

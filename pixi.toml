@@ -1,0 +1,53 @@
+[workspace]
+authors = ["Ruben Arts <ruben.arts@hotmail.com>"]
+channels = ["conda-forge"]
+name = "monorepo"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+# DEVELOPMENT Definition
+# [develop]
+# package_a = { path = "src/package_a" }
+# package_b = { path = "src/package_b" }
+# Instead use a working feature through the [feature.dev] section below:
+[feature.dev.dependencies]
+### package_a build
+c-compilers = "*"
+cxx-compilers = "*"
+cmake = "*"
+openssl = "*"
+c-compiler = "*"
+cxx-compiler = "*"
+### package_a host
+python = ">=3.8"
+### package_a run
+numpy = "*"
+### package_a test
+pytest = "*"
+
+### package_b build
+# python = ">=3.8" # already defined above
+pip = "*"
+setuptools = "*"
+wheel = "*"
+### package_b host
+# python = ">=3.8" # already defined above
+# package_b run
+scipy = "*"
+pandas = "*"
+### package_b test
+# pytest = "*" # already defined above
+pytest-cov = "*"
+
+# These tasks could potentially be returned by the build-backends of the packages
+[feature.dev.tasks]
+build = {depends-on = ["build-package_a", "build-package_b"]}
+configure-package_a =  "cmake -S src/package_a -B src/package_a/build -DCMAKE_BUILD_TYPE=dev"
+build-package_a = {cmd = "cmake --build src/package_a --config dev", depends-on = ["configure-package_a"]}
+build-package_b = "pip install -e src/package_b"
+
+[dependencies]
+python = "*"
+
+[environments]
+dev = { features = ["dev"] }
